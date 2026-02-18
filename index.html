@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PIXEL GRID BACKGROUND -->
+    <div class="pixel-bg"></div>
+
+    <!-- FLOATING BACKGROUND BLOCKS -->
+    <div class="bg-blocks" id="bgBlocks"></div>
+
+    <!-- HEART PARTICLE CANVAS -->
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- MUSIC TOGGLE BUTTON -->
+    <button id="musicBtn" title="Toggle Music">🎵</button>
+
+    <!-- BACKGROUND MUSIC: taruh file di assets/kota-ini-tanpamu.mp3 -->
+    <audio id="bgMusic" loop preload="none">
+        <source src="assets/Ed Sheeran - Perfect.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- CONFETTI CONTAINER -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <main id="app">
+
+        <!-- PAGE 1: PERTANYAAN -->
+        <section id="page1" class="page active">
+            <div class="page-content">
+                <div class="float-hearts">
+                    <span class="float-heart">💕</span>
+                    <span class="float-heart">💖</span>
+                    <span class="float-heart">💗</span>
+                </div>
+                <div class="pixel-card">
+                    <div class="card-header-stripe">
+                        <span class="stripe-dot"></span>
+                        <span class="label-pixel">valentine.exe</span>
+                        <span class="stripe-dot"></span>
+                    </div>
+                    <h1 class="title-pixel" id="mainQuestion">Will you be<br>my Valentine?</h1>
+                    <p class="subtitle-round" id="subQuestion">Please say yes~ </p>
+                    <div class="button-group">
+                        <button id="yesBtn" class="btn btn-yes">✅ YES!</button>
+                        <button id="noBtn" class="btn btn-no">❌ NO</button>
+                    </div>
+                    <div id="noEscapeText" class="hidden" style="margin-top:16px;"></div>
+                </div>
+                <div class="pixel-progress">
+                    <div class="progress-block active"></div>
+                    <div class="progress-block"></div>
+                    <div class="progress-block"></div>
+                    <div class="progress-block"></div>
+                    <div class="progress-block"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: KONFIRMASI -->
+        <section id="page2" class="page">
+            <div class="page-content">
+                <div class="pixel-card">
+                    <div class="card-header-stripe purple">
+                        <span class="stripe-dot"></span>
+                        <span class="label-pixel">✨ congratulations ✨</span>
+                        <span class="stripe-dot"></span>
+                    </div>
+                    <span class="emoji-big">🎉</span>
+                    <h1 class="title-big" id="confirmTitle">YEAAAY!<br>Kamu beneran mau! </h1>
+                    <div class="confirm-box">
+                        <p id="confirmText">Mulai dari sekarang kamu resmi jadi…</p>
+                        <div class="badge-block">
+                            <span class="badge-text-pixel" id="badgeText">My Valentine </span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button id="nextToPage3" class="btn btn-primary">Lanjut ➜</button>
+                        <button id="backToPage1" class="btn btn-ghost">Ulangi</button>
+                    </div>
+                </div>
+                <div class="pixel-progress">
+                    <div class="progress-block done"></div>
+                    <div class="progress-block active"></div>
+                    <div class="progress-block"></div>
+                    <div class="progress-block"></div>
+                    <div class="progress-block"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: BUKET BUNGA -->
+        <section id="page3" class="page">
+            <div class="falling-petals" id="petalsContainer"></div>
+            <div class="page-content">
+                <div class="pixel-card">
+                    <div class="card-header-stripe mint">
+                        <span class="stripe-dot"></span>
+                        <span class="label-pixel">🌸 kado spesial 🌸</span>
+                        <span class="stripe-dot"></span>
+                    </div>
+                    <h1 class="title-pixel" id="flowerTitle">Ini kado<br>buat kamu~</h1>
+                    <div class="bouquet-wrapper">
+                        <div class="bouquet" id="bouquet">
+                            <img src="assets/flower.png" alt="Buket Bunga" class="bouquet-img">
+                        </div>
+                    </div>
+                    <p id="bouquetMessage" class="bouquet-message hidden">Yeay! Udah jadi milik kamu 💕</p>
+                    <div class="button-group">
+                        <button id="takeBouquet" class="btn btn-primary">🌸 Terima hadiahnya</button>
+                        <button id="nextToPage4" class="btn btn-primary hidden">Next ➜</button>
+                    </div>
+                </div>
+                <div class="pixel-progress">
+                    <div class="progress-block done"></div>
+                    <div class="progress-block done"></div>
+                    <div class="progress-block active"></div>
+                    <div class="progress-block"></div>
+                    <div class="progress-block"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: FOTO KOLASE -->
+        <section id="page4" class="page">
+            <div class="page-content">
+                <div class="pixel-card" style="padding-bottom:24px;">
+                    <div class="card-header-stripe sky">
+                        <span class="stripe-dot"></span>
+                        <span class="label-pixel">📸 my beautiful you</span>
+                        <span class="stripe-dot"></span>
+                    </div>
+                    <h1 class="title-pixel" id="collageTitle">My Beautiful<br>You ✨</h1>
+                    <p class="collage-subtitle" id="collageSubtitle">
+                        Sejak kamu hadir, hal sederhana pun terasa istimewa.
+                        Happy Valentine, my favorite person. 💕
+                    </p>
+                    <div class="photo-grid">
+                        <div class="photo-item"><img src="assets/Killua Icon.jpg" class="photo-preview" alt="Foto 1"></div>
+                        <div class="photo-item"><img src="assets/Killua Zoldyck (1).jpg" class="photo-preview" alt="Foto 2"></div>
+                        <div class="photo-item"><img src="assets/Killua Zoldyck.jpg" class="photo-preview" alt="Foto 3"></div>
+                        <div class="photo-item"><img src="assets/Killua Zoldyck (2).jpg" class="photo-preview" alt="Foto 4"></div>
+                    </div>
+                    <div class="button-group" style="margin-top:16px;">
+                        <button id="nextToPage5" class="btn btn-primary">Satu lagi… ➜</button>
+                    </div>
+                </div>
+                <div class="pixel-progress">
+                    <div class="progress-block done"></div>
+                    <div class="progress-block done"></div>
+                    <div class="progress-block done"></div>
+                    <div class="progress-block active"></div>
+                    <div class="progress-block"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: SURAT CINTA -->
+        <section id="page5" class="page">
+            <div class="page-content">
+
+                <!-- ENVELOPE -->
+                <div class="envelope-wrapper" id="envelopeWrapper">
+                    <div class="envelope-container">
+                        <div class="envelope" id="envelope">
+                            <div class="envelope-back"></div>
+                            <div class="letter" id="letter">
+                                <div class="letter-content">
+                                    <span class="letter-heart">💕</span>
+                                    <span class="letter-text">For You</span>
+                                </div>
+                            </div>
+                            <div class="envelope-front"></div>
+                            <div class="envelope-flap"></div>
+                        </div>
+                    </div>
+                    <p class="envelope-hint" id="envelopeHint">[ TAP TO OPEN ]</p>
+                </div>
+
+                <!-- FINAL CONTENT -->
+                <div class="pixel-card final-card hidden" id="finalContent">
+                    <div class="card-header-stripe" style="background:var(--pink-mid);">
+                        <span class="stripe-dot"></span>
+                        <span class="label-pixel">💌 love letter 💌</span>
+                        <span class="stripe-dot"></span>
+                    </div>
+                    <span class="final-emoji">💞</span>
+                    <h1 class="title-big" id="finalTitle">Happy Valentine,<br>Caniaa</h1>
+                    <div class="message-box">
+                        <span class="message-deco">✨</span>
+                        <p id="finalMessage">
+                           Thank you for being here and making my days feel complete.
+                            You’re literally the reason my smile comes so easily.
+                            I hope your days are always filled with warmth and happiness.
+                            I’ve always got you. Happy Valentine’s Day 💗
+                        </p>
+                    </div>
+                    <div class="button-group">
+                        <button id="restartBtn" class="btn btn-ghost">↺ Restart</button>
+                        <button id="copyBtn" class="btn btn-primary">📋 Copy</button>
+                        <a id="photoboothBtn" href="#" target="_blank" class="btn btn-photobooth">📷 Photobooth!</a>
+                    </div>
+                    <p id="copyNotif" class="copy-notif hidden">Pesan berhasil dicopy! ✓</p>
+                </div>
+
+                <div class="pixel-progress" id="page5Progress">
+                    <div class="progress-block done"></div>
+                    <div class="progress-block done"></div>
+                    <div class="progress-block done"></div>
+                    <div class="progress-block done"></div>
+                    <div class="progress-block active"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
